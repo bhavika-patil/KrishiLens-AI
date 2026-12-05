@@ -152,7 +152,19 @@ Open the application in your browser:
 ```text
 http://127.0.0.1:8000/
 ```
+### Download Trained Models
 
+The trained Machine Learning models are available in the GitHub Releases section.
+
+**Download:** https://github.com/bhavika-patil/KrishiLens-AI/releases/latest
+
+Available models:
+- `tomato_model.keras`
+- `potato_model.keras`
+- `banana_model.keras`
+- `cotton_model.keras`
+
+Download the required model files and place them in the configured ML model directory before running predictions.
 ### Machine Learning Configuration
 
 The Machine Learning prediction workflow uses a separate Python environment with TensorFlow.
