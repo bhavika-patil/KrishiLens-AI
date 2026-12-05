@@ -46,3 +46,15 @@ Thumbs.db
 *.rar
 *.7z
 *.bak
+
+
+# Backend local datasets and generated files
+**/dataset/
+**/media/
+**/db.sqlite3
+**/backend1.zip
+
+# Python cache files in all folders
+**/__pycache__/
+*.pyc
+
