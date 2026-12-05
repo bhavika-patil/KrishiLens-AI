@@ -1,21 +1,39 @@
 
 from django import forms
-from django.contrib.auth.models import User
-from django.contrib.auth.forms import UserCreationForm
-from .models import UserProfile
+from .models import Prediction, Feedback
 
-
-class UserRegisterForm(UserCreationForm):
-
-    email = forms.EmailField(required=True)
+class PredictionForm(forms.ModelForm):
 
     class Meta:
-        model = User
-        fields = ['username', 'email']
+        model = Prediction
+        fields = ['crop', 'leaf_image']
 
+        widgets = {
+            'crop': forms.Select(attrs={
+                'class': 'form-control'
+            }),
+            'leaf_image': forms.ClearableFileInput(attrs={
+                'class': 'form-control',
+                'accept': 'image/*'
+            }),
+        }
 
-class UserProfileForm(forms.ModelForm):
+class FeedbackForm(forms.ModelForm):
 
     class Meta:
-        model = UserProfile
-        fields = ['phone', 'address', 'profile_image']
+        model = Feedback
+        fields = ['rating', 'message']
+
+        widgets = {
+            'rating': forms.Select(
+                attrs={'class': 'form-control'}
+            ),
+
+            'message': forms.Textarea(
+                attrs={
+                    'class': 'form-control',
+                    'placeholder': 'Write your feedback here...',
+                    'rows': 4
+                }
+            ),
+        }
